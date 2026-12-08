@@ -34,7 +34,50 @@ func CreateTask(Tasks *[]model.Task, title string, description string, priority 
 
 
 
-func ListTasks() []model.Task{
-return nil
+func DeleteTask(tasks *[]model.Task,id int) error {
 
+	for i, task := range *tasks {
+
+		if task.ID == id {
+
+			*tasks = append((*tasks)[:i],(*tasks)[i+1:]...)
+			fmt.Println("task deleted successfully")
+			return nil
+		}
+	}
+	
+	return errors.New("task not found")
+}
+
+
+func UpdateTask(tasks *[]model.Task ,id int, title string, description string, status string) error {	
+
+
+	for i, task := range *tasks {
+
+		if task.ID == id {
+			if title == "" {
+				title = task.Title
+			}
+			if description == "" {
+				description = task.Description
+			}
+			if status == ""{
+				status = task.Status
+			}
+
+			if task.Status == "DONE" {
+				return errors.New("task status is DONE and can not be modified")
+			}
+
+			(*tasks)[i].Title = title
+			(*tasks)[i].Description = description
+			(*tasks)[i].Status = status
+			(*tasks)[i].UpdatedAt = time.Now()
+
+			fmt.Println("Task Updated Successfully")
+		}
+	}
+
+	return nil
 }
