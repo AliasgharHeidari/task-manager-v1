@@ -206,6 +206,42 @@ func main() {
 				fmt.Printf("Status:      %s\n", t.Status)
 				fmt.Println("========================")
 			}
+
+			// Filter By Priority
+		case 7:
+			var priority string
+
+			fmt.Println("Filter Tasks By Priority")
+			fmt.Println("Available priorities:")
+			fmt.Println("LOW")
+			fmt.Println("MEDIUM")
+			fmt.Println("HIGH")
+
+			fmt.Print("Enter priority: ")
+			fmt.Scanln(&priority)
+
+			filteredTasks, err := services.FilterTasksByPriority(Tasks, priority)
+
+			if err != nil {
+				fmt.Println(err.Error())
+				break
+			}
+
+			if len(filteredTasks) == 0 {
+				fmt.Println("No tasks found with this priority")
+				break
+			}
+
+			for _, t := range filteredTasks {
+				fmt.Println("========================")
+				fmt.Printf("ID:          %d\n", t.ID)
+				fmt.Printf("Title:       %s\n", t.Title)
+				fmt.Printf("Description: %s\n", t.Description)
+				fmt.Printf("Priority:    %s\n", t.Priority)
+				fmt.Printf("Status:      %s\n", t.Status)
+				fmt.Println("========================")
+			}
+			
 		// EXIT
 		case 8:
 			fmt.Println("Goodbye!")
