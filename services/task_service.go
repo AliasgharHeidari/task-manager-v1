@@ -143,3 +143,22 @@ func UpdateTask(
 
 	return errors.New("task not found")
 }
+
+// Fiter task by status
+func FilterTasksByStatus(tasks *[]model.Task, status string) ([]model.Task, error) {
+	status = strings.ToUpper(strings.TrimSpace(status))
+
+	if _, exists := StatusOrder[status]; !exists {
+		return nil, errors.New("invalid status")
+	}
+
+	var filteredTasks []model.Task
+
+	for _, task := range *tasks {
+		if task.Status == status {
+			filteredTasks = append(filteredTasks, task)
+		}
+	}
+
+	return filteredTasks, nil
+}
