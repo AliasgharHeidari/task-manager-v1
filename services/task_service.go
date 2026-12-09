@@ -162,3 +162,26 @@ func FilterTasksByStatus(tasks *[]model.Task, status string) ([]model.Task, erro
 
 	return filteredTasks, nil
 }
+
+// Filter tasks by priority
+func FilterTasksByPriority(tasks *[]model.Task, priority string) ([]model.Task, error) {
+
+    // Normalize input
+    priority = strings.ToUpper(strings.TrimSpace(priority))
+
+    // Validate priority
+    if !IsValidPriority(priority) {
+        return nil, errors.New("invalid priority: choose LOW, MEDIUM or HIGH")
+    }
+
+    var filteredTasks []model.Task
+
+    // Find matching tasks
+    for _, task := range *tasks {
+        if task.Priority == priority {
+            filteredTasks = append(filteredTasks, task)
+        }
+    }
+
+    return filteredTasks, nil
+}
