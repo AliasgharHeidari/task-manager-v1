@@ -4,6 +4,7 @@ import (
 	"cmd/main.go/model"
 	"errors"
 	"fmt"
+	"sort"
 	"strings"
 	"time"
 )
@@ -145,22 +146,24 @@ func UpdateTask(
 }
 
 // Fiter task by status
-func FilterTasksByStatus(tasks *[]model.Task, status string) ([]model.Task, error) {
+func FilterTasksByStatus(tasks *[]model.Task, status string) ([]model.Task, int, error) {
 	status = strings.ToUpper(strings.TrimSpace(status))
 
 	if _, exists := StatusOrder[status]; !exists {
-		return nil, errors.New("invalid status")
+		return nil, 0 ,errors.New("invalid status")
 	}
 
 	var filteredTasks []model.Task
 
-	for _, task := range *tasks {
+	var counter int = 0 
+	for _ , task := range *tasks {
 		if task.Status == status {
 			filteredTasks = append(filteredTasks, task)
+			counter++
 		}
 	}
 
-	return filteredTasks, nil
+	return filteredTasks, counter ,nil
 }
 
 // Filter tasks by priority
@@ -203,6 +206,25 @@ func SearchByTitle(tasks *[]model.Task, title string) (*[]model.Task, error) {
 
 	return &filteredTasksTitle, nil
 
+}
+
+
+// Sort tasks by creation date
+func SortTasksByCreatedAt(tasks *[]model.Task, newestFirst bool) []model.Task {
+
+    sortedTasks := make([]model.Task, len(*tasks))
+    copy(sortedTasks, *tasks)
+
+    sort.Slice(sortedTasks, func(i, j int) bool {
+
+        if newestFirst {
+            return sortedTasks[i].CreatedAt.After(sortedTasks[j].CreatedAt)
+        }
+
+        return sortedTasks[i].CreatedAt.Before(sortedTasks[j].CreatedAt)
+    })
+
+    return sortedTasks
 }
 
 
