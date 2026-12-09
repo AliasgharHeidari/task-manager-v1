@@ -20,7 +20,7 @@ func SeedTask() *[]Task {
 	Tasks = []Task{
 		{
 			ID:          1,
-			Title:       "Learn Go Basics",
+			Title:       "Learn-Go-Basics",
 			Description: "Learn variables, loops and functions",
 			Priority:    "LOW",
 			Status:      "BACKLOG",
@@ -29,7 +29,7 @@ func SeedTask() *[]Task {
 		},
 		{
 			ID:          2,
-			Title:       "Build CRUD Application",
+			Title:       "Build-CRUD-Application",
 			Description: "Implement Create, Read, Update and Delete",
 			Priority:    "HIGH",
 			Status:      "IN_PROGRESS",
@@ -38,7 +38,7 @@ func SeedTask() *[]Task {
 		},
 		{
 			ID:          3,
-			Title:       "Learn Goroutines",
+			Title:       "Learn-Goroutines",
 			Description: "Understand concurrency in Go",
 			Priority:    "MEDIUM",
 			Status:      "BACKLOG",
@@ -47,7 +47,7 @@ func SeedTask() *[]Task {
 		},
 		{
 			ID:          4,
-			Title:       "Implement Task Filtering",
+			Title:       "Implement-Task-Filtering",
 			Description: "Add filtering by task status",
 			Priority:    "HIGH",
 			Status:      "REVIEW",
@@ -56,7 +56,7 @@ func SeedTask() *[]Task {
 		},
 		{
 			ID:          5,
-			Title:       "Create REST API",
+			Title:       "Create-REST-API",
 			Description: "Build RESTful endpoints using Go",
 			Priority:    "MEDIUM",
 			Status:      "IN_PROGRESS",
@@ -65,7 +65,7 @@ func SeedTask() *[]Task {
 		},
 		{
 			ID:          6,
-			Title:       "Write Unit Tests",
+			Title:       "Write-Unit-Tests",
 			Description: "Test services and business logic",
 			Priority:    "HIGH",
 			Status:      "DONE",
@@ -74,7 +74,7 @@ func SeedTask() *[]Task {
 		},
 		{
 			ID:          7,
-			Title:       "Learn PostgreSQL",
+			Title:       "Learn-PostgreSQL",
 			Description: "Practice SQL queries and database design",
 			Priority:    "LOW",
 			Status:      "BACKLOG",
@@ -83,7 +83,7 @@ func SeedTask() *[]Task {
 		},
 		{
 			ID:          8,
-			Title:       "Dockerize Application",
+			Title:       "Dockerize-Application",
 			Description: "Create Dockerfile and Docker Compose",
 			Priority:    "MEDIUM",
 			Status:      "REVIEW",
@@ -92,7 +92,7 @@ func SeedTask() *[]Task {
 		},
 		{
 			ID:          9,
-			Title:       "Deploy Application",
+			Title:       "Deploy-Application",
 			Description: "Deploy the application on a Linux VPS",
 			Priority:    "HIGH",
 			Status:      "DONE",
@@ -101,7 +101,7 @@ func SeedTask() *[]Task {
 		},
 		{
 			ID:          10,
-			Title:       "Learn Git Branching",
+			Title:       "Learn-Git-Branching",
 			Description: "Practice branches, merges and rebasing",
 			Priority:    "LOW",
 			Status:      "IN_PROGRESS",

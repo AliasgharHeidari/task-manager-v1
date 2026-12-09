@@ -26,7 +26,9 @@ func main() {
 		fmt.Println("5. Update Task By ID")
 		fmt.Println("6. Filter by status")
 		fmt.Println("7. Filter by priority")
-		fmt.Println("8. Exit")
+		fmt.Println("8. Search By Title")
+		fmt.Println("9. List (Sort By Creation Date)")
+		fmt.Println("10. Exit")
 		fmt.Println("================================")
 		fmt.Print("input: ")
 
@@ -241,9 +243,36 @@ func main() {
 				fmt.Printf("Status:      %s\n", t.Status)
 				fmt.Println("========================")
 			}
-			
-		// EXIT
+			// Search By Title
 		case 8:
+			var title string
+			fmt.Println("Search Task By Title")
+			fmt.Print("Enter Task Title:")
+			fmt.Scanln(&title)
+
+			TitleFiltered, err := services.SearchByTitle(Tasks, title)
+			if err != nil {
+				fmt.Println(err.Error())
+				break
+			}
+			fmt.Println("========================")
+			fmt.Println("Search results:")
+			for _, t := range *TitleFiltered {
+				fmt.Println("========================")
+				fmt.Printf("ID:          %d\n", t.ID)
+				fmt.Printf("Title:       %s\n", t.Title)
+				fmt.Printf("Description: %s\n", t.Description)
+				fmt.Printf("Priority:    %s\n", t.Priority)
+				fmt.Printf("Status:      %s\n", t.Status)
+				fmt.Println("========================")
+			}
+			// Sort By Creation Date
+		case 9:
+			fmt.Println("Sort By Creation Date")
+
+
+		// EXIT
+		case 10:
 			fmt.Println("Goodbye!")
 			return
 
