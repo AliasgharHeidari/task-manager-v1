@@ -1,4 +1,3 @@
-
 package main
 
 import (
@@ -18,14 +17,16 @@ func main() {
 	for {
 		var input int
 
-	    fmt.Println()
+		fmt.Println()
 		fmt.Println("===== Choose New Operation =====")
 		fmt.Println("1. Create Task")
 		fmt.Println("2. Find Task By ID")
 		fmt.Println("3. Delete Task By ID")
 		fmt.Println("4. List All Tasks")
 		fmt.Println("5. Update Task By ID")
-		fmt.Println("6. Exit")
+		fmt.Println("6. Filter by status")
+		fmt.Println("7. Filter by priority")
+		fmt.Println("8. Exit")
 		fmt.Println("================================")
 		fmt.Print("input: ")
 
@@ -170,8 +171,43 @@ func main() {
 				fmt.Println(err.Error())
 			}
 
-		// EXIT
+			//Fiter By Status
 		case 6:
+			var status string
+
+			fmt.Println("Filter Tasks By Status")
+			fmt.Println("Available statuses:")
+			fmt.Println("BACKLOG")
+			fmt.Println("IN_PROGRESS")
+			fmt.Println("REVIEW")
+			fmt.Println("DONE")
+
+			fmt.Print("Enter status: ")
+			fmt.Scanln(&status)
+
+			filteredTasks, err := services.FilterTasksByStatus(Tasks, status)
+
+			if err != nil {
+				fmt.Println(err.Error())
+				break
+			}
+
+			if len(filteredTasks) == 0 {
+				fmt.Println("No tasks found with this status")
+				break
+			}
+
+			for _, t := range filteredTasks {
+				fmt.Println("========================")
+				fmt.Printf("ID:          %d\n", t.ID)
+				fmt.Printf("Title:       %s\n", t.Title)
+				fmt.Printf("Description: %s\n", t.Description)
+				fmt.Printf("Priority:    %s\n", t.Priority)
+				fmt.Printf("Status:      %s\n", t.Status)
+				fmt.Println("========================")
+			}
+		// EXIT
+		case 8:
 			fmt.Println("Goodbye!")
 			return
 
