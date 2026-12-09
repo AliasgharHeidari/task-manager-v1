@@ -4,17 +4,53 @@ import (
 	"cmd/main.go/model"
 	"errors"
 	"fmt"
+	"strings"
 	"time"
 )
 
-func CreateTask(Tasks *[]model.Task, title string, description string, priority string) error {
+var StatusOrder = map[string]int{
+	"BACKLOG":     1,
+	"IN_PROGRESS": 2,
+	"REVIEW":      3,
+	"DONE":        4,
+}
 
+// Validate priority
+func IsValidPriority(priority string) bool {
+	switch strings.ToUpper(strings.TrimSpace(priority)) {
+	case "LOW", "MEDIUM", "HIGH":
+		return true
+	default:
+		return false
+	}
+}
+
+// Validate status transition
+func IsValidStatusTransition(oldStatus, newStatus string) bool {
+	oldNumber, oldExists := StatusOrder[oldStatus]
+	newNumber, newExists := StatusOrder[newStatus]
+
+	if !oldExists || !newExists {
+		return false
+	}
+
+	return newNumber-oldNumber == 1
+}
+
+// Create Task
+func CreateTask(tasks *[]model.Task, title string, description string, priority string) error {
 	if title == "" || description == "" || priority == "" {
 		return errors.New("invalid or empty input")
 	}
 
+	priority = strings.ToUpper(strings.TrimSpace(priority))
+
+	if !IsValidPriority(priority) {
+		return errors.New("invalid priority: choose LOW, MEDIUM or HIGH")
+	}
+
 	task := model.Task{
-		ID:          len(*Tasks) + 1,
+		ID:          len(*tasks) + 1,
 		Title:       title,
 		Description: description,
 		Priority:    priority,
@@ -23,61 +59,87 @@ func CreateTask(Tasks *[]model.Task, title string, description string, priority 
 		UpdatedAt:   time.Now(),
 	}
 
-	*Tasks = append(*Tasks, task)
+	*tasks = append(*tasks, task)
 
 	fmt.Println("ID:", task.ID)
 	fmt.Println("Title:", task.Title)
 	fmt.Println("Description:", task.Description)
+	fmt.Println("Priority:", task.Priority)
 
 	return nil
 }
 
-
-
-func DeleteTask(tasks *[]model.Task,id int) error {
-
+// Delete Task
+func DeleteTask(tasks *[]model.Task, id int) error {
 	for i, task := range *tasks {
-
 		if task.ID == id {
-
-			*tasks = append((*tasks)[:i],(*tasks)[i+1:]...)
-			fmt.Println("task deleted successfully")
+			*tasks = append((*tasks)[:i], (*tasks)[i+1:]...)
+			fmt.Println("Task deleted successfully")
 			return nil
 		}
 	}
-	
+
 	return errors.New("task not found")
 }
 
-
-func UpdateTask(tasks *[]model.Task ,id int, title string, description string, status string) error {	
-
+// Update Task
+func UpdateTask(
+	tasks *[]model.Task,
+	id int,
+	title string,
+	description string,
+	priority string,
+	status string,
+) error {
 
 	for i, task := range *tasks {
-
 		if task.ID == id {
-			if title == "" {
-				title = task.Title
-			}
-			if description == "" {
-				description = task.Description
-			}
-			if status == ""{
-				status = task.Status
-			}
 
 			if task.Status == "DONE" {
 				return errors.New("task status is DONE and can not be modified")
 			}
 
+			if title == "" {
+				title = task.Title
+			}
+
+			if description == "" {
+				description = task.Description
+			}
+
+			// Validate priority
+			if priority == "" {
+				priority = task.Priority
+			} else {
+				priority = strings.ToUpper(strings.TrimSpace(priority))
+
+				if !IsValidPriority(priority) {
+					return errors.New("invalid priority: choose LOW, MEDIUM or HIGH")
+				}
+			}
+
+			// Validate status
+			if status == "" {
+				status = task.Status
+			} else {
+				status = strings.ToUpper(strings.TrimSpace(status))
+
+				if !IsValidStatusTransition(task.Status, status) {
+					return errors.New("invalid status transition")
+				}
+			}
+
 			(*tasks)[i].Title = title
 			(*tasks)[i].Description = description
+			(*tasks)[i].Priority = priority
 			(*tasks)[i].Status = status
 			(*tasks)[i].UpdatedAt = time.Now()
 
-			fmt.Println("Task Updated Successfully")
+			fmt.Println("Task updated successfully")
+
+			return nil
 		}
 	}
 
-	return nil
+	return errors.New("task not found")
 }
