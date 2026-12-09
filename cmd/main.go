@@ -187,7 +187,7 @@ func main() {
 			fmt.Print("Enter status: ")
 			fmt.Scanln(&status)
 
-			filteredTasks, err := services.FilterTasksByStatus(Tasks, status)
+			filteredTasks, number, err := services.FilterTasksByStatus(Tasks, status)
 
 			if err != nil {
 				fmt.Println(err.Error())
@@ -198,6 +198,8 @@ func main() {
 				fmt.Println("No tasks found with this status")
 				break
 			}
+
+			fmt.Println("found tasks:", number)
 
 			for _, t := range filteredTasks {
 				fmt.Println("========================")
@@ -267,9 +269,41 @@ func main() {
 				fmt.Println("========================")
 			}
 			// Sort By Creation Date
+		// SORT BY CREATION DATE
 		case 9:
-			fmt.Println("Sort By Creation Date")
+			var choice int
 
+			fmt.Println("Sort Tasks By Creation Date")
+			fmt.Println("1. Newest first")
+			fmt.Println("2. Oldest first")
+			fmt.Print("Enter choice: ")
+
+			fmt.Scanln(&choice)
+
+			var newestFirst bool
+
+			switch choice {
+			case 1:
+				newestFirst = true
+			case 2:
+				newestFirst = false
+			default:
+				fmt.Println("Invalid choice")
+				break
+			}
+
+			sortedTasks := services.SortTasksByCreatedAt(Tasks, newestFirst)
+
+			for _, t := range sortedTasks {
+				fmt.Println("========================")
+				fmt.Printf("ID:          %d\n", t.ID)
+				fmt.Printf("Title:       %s\n", t.Title)
+				fmt.Printf("Description: %s\n", t.Description)
+				fmt.Printf("Priority:    %s\n", t.Priority)
+				fmt.Printf("Status:      %s\n", t.Status)
+				fmt.Printf("Created At:  %s\n", t.CreatedAt.Format("2006-01-02 15:04:05"))
+				fmt.Println("========================")
+			}
 
 		// EXIT
 		case 10:
