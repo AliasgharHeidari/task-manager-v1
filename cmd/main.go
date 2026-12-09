@@ -1,3 +1,4 @@
+
 package main
 
 import (
@@ -6,88 +7,117 @@ import (
 	"fmt"
 )
 
-//var Tasks []model.Task
-
 func main() {
-	//seed task for test
+
+	// Seed task for test
 	Tasks := model.SeedTask()
-	fmt.Println("seed task compeleted")
+
+	fmt.Println("Seed task completed")
 	fmt.Println("Task Manager")
 
 	for {
-		var (
-			Title       string
-			Description string
-			Priority    string
-			input       int
-		)
+		var input int
 
-		fmt.Println("=====Choose New the operation=====")
-		fmt.Println("1.Create Task")
-		fmt.Println("2.Find Task By ID")
-		fmt.Println("3.Delete Task By ID")
-		fmt.Println("4.List All Tasks")
-		fmt.Println("5.Update Task By ID")
-		fmt.Println("====================================")
+	    fmt.Println()
+		fmt.Println("===== Choose New Operation =====")
+		fmt.Println("1. Create Task")
+		fmt.Println("2. Find Task By ID")
+		fmt.Println("3. Delete Task By ID")
+		fmt.Println("4. List All Tasks")
+		fmt.Println("5. Update Task By ID")
+		fmt.Println("6. Exit")
+		fmt.Println("================================")
 		fmt.Print("input: ")
+
 		fmt.Scanln(&input)
 
 		switch input {
+
+		// CREATE TASK
 		case 1:
-			fmt.Println("Create Task selected")
+			var (
+				Title       string
+				Description string
+				Priority    string
+			)
+
+			fmt.Println("Create Task")
+
 			fmt.Println("enter title:")
 			fmt.Scanln(&Title)
+
 			fmt.Println("enter description:")
 			fmt.Scanln(&Description)
-			fmt.Println("enter prority: (Low - Medium - High)")
+
+			fmt.Println("enter priority (LOW / MEDIUM / HIGH):")
 			fmt.Scanln(&Priority)
 
-			err := services.CreateTask(Tasks, Title, Description, Priority)
+			err := services.CreateTask(
+				Tasks,
+				Title,
+				Description,
+				Priority,
+			)
+
 			if err != nil {
 				fmt.Println(err.Error())
 				break
 			}
-			fmt.Println("task has been created successfully")
-			continue
 
+			fmt.Println("Task created successfully")
+
+		// FIND TASK
 		case 2:
 			var InputID int
-			fmt.Println("Get task by ID")
+
+			fmt.Println("Find Task By ID")
 			fmt.Println("enter task ID:")
 			fmt.Scanln(&InputID)
 
 			found := false
-			for _, t := range *Tasks {
 
+			for _, t := range *Tasks {
 				if t.ID == InputID {
-					fmt.Println("===Task Found====")
+					fmt.Println("=== Task Found ===")
 					fmt.Printf("ID:          %d\n", t.ID)
 					fmt.Printf("Title:       %s\n", t.Title)
 					fmt.Printf("Description: %s\n", t.Description)
 					fmt.Printf("Priority:    %s\n", t.Priority)
 					fmt.Printf("Status:      %s\n", t.Status)
-					fmt.Println("========================")
+					fmt.Println("==================")
+
 					found = true
 					break
 				}
-				if !found {
-					fmt.Println("task not found")
-				}
 			}
 
-		case 3:
-			var input int
-			fmt.Println("Task Delition")
-			fmt.Println("enter task ID to delete")
-			fmt.Scanln(&input)
+			if !found {
+				fmt.Println("Task not found")
+			}
 
-			err := services.DeleteTask(Tasks, input)
+		// DELETE TASK
+		case 3:
+			var InputID int
+
+			fmt.Println("Delete Task")
+			fmt.Println("enter task ID:")
+			fmt.Scanln(&InputID)
+
+			err := services.DeleteTask(Tasks, InputID)
+
 			if err != nil {
 				fmt.Println(err.Error())
 			}
 
+		// LIST ALL TASKS
 		case 4:
-			fmt.Println("List Tasks")
+			fmt.Println("List All Tasks")
+
+			if len(*Tasks) == 0 {
+				fmt.Println("No tasks available")
+				break
+			}
+
 			for _, t := range *Tasks {
 				fmt.Println("========================")
 				fmt.Printf("ID:          %d\n", t.ID)
@@ -98,38 +128,55 @@ func main() {
 				fmt.Println("========================")
 			}
 
+		// UPDATE TASK
 		case 5:
-
 			var (
 				NewTitle       string
 				NewDescription string
+				NewPriority    string
 				NewStatus      string
 				InputID        int
 			)
+
 			fmt.Println("Update Task")
-			fmt.Println("leave any field empty so it remains unchanged")
+			fmt.Println("Leave any field empty to keep its current value")
+
 			fmt.Println("enter task ID:")
 			fmt.Scanln(&InputID)
 
 			fmt.Println("enter new title:")
 			fmt.Scanln(&NewTitle)
+
 			fmt.Println("enter new description:")
 			fmt.Scanln(&NewDescription)
+
+			fmt.Println("enter new priority (LOW / MEDIUM / HIGH):")
+			fmt.Scanln(&NewPriority)
+
 			fmt.Println("enter new status:")
+			fmt.Println("BACKLOG -> IN_PROGRESS -> REVIEW -> DONE")
 			fmt.Scanln(&NewStatus)
 
-			err := services.UpdateTask(Tasks, InputID, NewTitle, NewDescription, NewStatus)
+			err := services.UpdateTask(
+				Tasks,
+				InputID,
+				NewTitle,
+				NewDescription,
+				NewPriority,
+				NewStatus,
+			)
+
 			if err != nil {
 				fmt.Println(err.Error())
 			}
 
+		// EXIT
 		case 6:
 			fmt.Println("Goodbye!")
 			return
+
 		default:
-			fmt.Println("invalid input")
-			continue
+			fmt.Println("Invalid input")
 		}
 	}
-
 }
