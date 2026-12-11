@@ -1,15 +1,22 @@
 package main
 
 import (
-	"cmd/main.go/model"
+	//"cmd/main.go/model"
 	"cmd/main.go/services"
+	"cmd/main.go/storage"
 	"fmt"
 )
 
 func main() {
 
 	// Seed task for test
-	Tasks := model.SeedTask()
+	// Update: seed disbled but not removed.
+	//Tasks := model.SeedTask()
+
+	Tasks, err := storage.LoadData()
+	if err != nil {
+		fmt.Println("Warning: can not load data, error:",err.Error())
+	}
 
 	fmt.Println("Seed task completed")
 	fmt.Println("Task Manager")
@@ -160,7 +167,7 @@ func main() {
 			fmt.Println("BACKLOG -> IN_PROGRESS -> REVIEW -> DONE")
 			fmt.Scanln(&NewStatus)
 
-			err := services.UpdateTask(
+			updatedTasks, err := services.UpdateTask(
 				Tasks,
 				InputID,
 				NewTitle,
@@ -169,6 +176,11 @@ func main() {
 				NewStatus,
 			)
 
+			if err != nil {
+				fmt.Println(err.Error())
+			}
+
+			err = storage.SaveTask(updatedTasks)
 			if err != nil {
 				fmt.Println(err.Error())
 			}
