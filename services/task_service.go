@@ -2,6 +2,7 @@ package services
 
 import (
 	"cmd/main.go/model"
+	"cmd/main.go/storage"
 	"errors"
 	"fmt"
 	"sort"
@@ -67,6 +68,11 @@ func CreateTask(tasks *[]model.Task, title string, description string, priority 
 	fmt.Println("Description:", task.Description)
 	fmt.Println("Priority:", task.Priority)
 
+	err := storage.SaveTask(*tasks)
+	if err != nil {
+		return err
+	}
+
 	return nil
 }
 
@@ -76,6 +82,10 @@ func DeleteTask(tasks *[]model.Task, id int) error {
 		if task.ID == id {
 			*tasks = append((*tasks)[:i], (*tasks)[i+1:]...)
 			fmt.Println("Task deleted successfully")
+			err := storage.SaveTask(*tasks)
+			if err != nil {
+				return err
+			}
 			return nil
 		}
 	}
@@ -91,13 +101,13 @@ func UpdateTask(
 	description string,
 	priority string,
 	status string,
-) error {
+) ([]model.Task, error) {
 
 	for i, task := range *tasks {
 		if task.ID == id {
 
 			if task.Status == "DONE" {
-				return errors.New("task status is DONE and can not be modified")
+				return nil, errors.New("task status is DONE and can not be modified")
 			}
 
 			if title == "" {
@@ -115,7 +125,7 @@ func UpdateTask(
 				priority = strings.ToUpper(strings.TrimSpace(priority))
 
 				if !IsValidPriority(priority) {
-					return errors.New("invalid priority: choose LOW, MEDIUM or HIGH")
+					return nil, errors.New("invalid priority: choose LOW, MEDIUM or HIGH")
 				}
 			}
 
@@ -126,7 +136,7 @@ func UpdateTask(
 				status = strings.ToUpper(strings.TrimSpace(status))
 
 				if !IsValidStatusTransition(task.Status, status) {
-					return errors.New("invalid status transition")
+					return nil, errors.New("invalid status transition")
 				}
 			}
 
@@ -138,11 +148,11 @@ func UpdateTask(
 
 			fmt.Println("Task updated successfully")
 
-			return nil
+			return *tasks, nil
 		}
 	}
 
-	return errors.New("task not found")
+	return nil, errors.New("task not found")
 }
 
 // Fiter task by status
@@ -150,20 +160,20 @@ func FilterTasksByStatus(tasks *[]model.Task, status string) ([]model.Task, int,
 	status = strings.ToUpper(strings.TrimSpace(status))
 
 	if _, exists := StatusOrder[status]; !exists {
-		return nil, 0 ,errors.New("invalid status")
+		return nil, 0, errors.New("invalid status")
 	}
 
 	var filteredTasks []model.Task
 
-	var counter int = 0 
-	for _ , task := range *tasks {
+	var counter int = 0
+	for _, task := range *tasks {
 		if task.Status == status {
 			filteredTasks = append(filteredTasks, task)
 			counter++
 		}
 	}
 
-	return filteredTasks, counter ,nil
+	return filteredTasks, counter, nil
 }
 
 // Filter tasks by priority
@@ -189,7 +199,7 @@ func FilterTasksByPriority(tasks *[]model.Task, priority string) ([]model.Task, 
 	return filteredTasks, nil
 }
 
-	//Search Task By Title
+// Search Task By Title
 func SearchByTitle(tasks *[]model.Task, title string) (*[]model.Task, error) {
 	if title == "" {
 		return nil, errors.New("input can not be empty")
@@ -197,7 +207,7 @@ func SearchByTitle(tasks *[]model.Task, title string) (*[]model.Task, error) {
 
 	var filteredTasksTitle []model.Task
 
-	for _ , task := range *tasks{
+	for _, task := range *tasks {
 		if task.Title == title {
 			filteredTasksTitle = append(filteredTasksTitle, task)
 		}
@@ -208,23 +218,20 @@ func SearchByTitle(tasks *[]model.Task, title string) (*[]model.Task, error) {
 
 }
 
-
 // Sort tasks by creation date
 func SortTasksByCreatedAt(tasks *[]model.Task, newestFirst bool) []model.Task {
 
-    sortedTasks := make([]model.Task, len(*tasks))
-    copy(sortedTasks, *tasks)
+	sortedTasks := make([]model.Task, len(*tasks))
+	copy(sortedTasks, *tasks)
 
-    sort.Slice(sortedTasks, func(i, j int) bool {
+	sort.Slice(sortedTasks, func(i, j int) bool {
 
-        if newestFirst {
-            return sortedTasks[i].CreatedAt.After(sortedTasks[j].CreatedAt)
-        }
+		if newestFirst {
+			return sortedTasks[i].CreatedAt.After(sortedTasks[j].CreatedAt)
+		}
 
-        return sortedTasks[i].CreatedAt.Before(sortedTasks[j].CreatedAt)
-    })
+		return sortedTasks[i].CreatedAt.Before(sortedTasks[j].CreatedAt)
+	})
 
-    return sortedTasks
+	return sortedTasks
 }
-
-
