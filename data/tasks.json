@@ -1,0 +1,92 @@
+[
+    {
+        "ID": 1,
+        "Title": "Learn-Go-Basics",
+        "Description": "Learn variables, loops and functions",
+        "Status": "BACKLOG",
+        "Priority": "LOW",
+        "CreatedAt": "2026-12-01T18:27:18.707975555+03:30",
+        "UpdatedAt": "2026-12-03T18:27:18.707975555+03:30"
+    },
+    {
+        "ID": 2,
+        "Title": "Build-CRUD-Application",
+        "Description": "Implement Create, Read, Update and Delete",
+        "Status": "IN_PROGRESS",
+        "Priority": "HIGH",
+        "CreatedAt": "2026-12-04T18:27:18.707975555+03:30",
+        "UpdatedAt": "2026-12-09T18:27:18.707975555+03:30"
+    },
+    {
+        "ID": 3,
+        "Title": "Learn-Goroutines",
+        "Description": "Understand concurrency in Go",
+        "Status": "BACKLOG",
+        "Priority": "MEDIUM",
+        "CreatedAt": "2026-12-02T18:27:18.707975555+03:30",
+        "UpdatedAt": "2026-12-02T18:27:18.707975555+03:30"
+    },
+    {
+        "ID": 4,
+        "Title": "Implement-Task-Filtering",
+        "Description": "Add filtering by task status",
+        "Status": "REVIEW",
+        "Priority": "HIGH",
+        "CreatedAt": "2026-12-06T18:27:18.707975555+03:30",
+        "UpdatedAt": "2026-12-10T18:27:18.707975555+03:30"
+    },
+    {
+        "ID": 5,
+        "Title": "Create-REST-API",
+        "Description": "Build RESTful endpoints using Go",
+        "Status": "IN_PROGRESS",
+        "Priority": "MEDIUM",
+        "CreatedAt": "2026-12-05T18:27:18.707975555+03:30",
+        "UpdatedAt": "2026-12-08T18:27:18.707975555+03:30"
+    },
+    {
+        "ID": 6,
+        "Title": "Write-Unit-Tests",
+        "Description": "Test services and business logic",
+        "Status": "DONE",
+        "Priority": "HIGH",
+        "CreatedAt": "2026-12-08T18:27:18.707975555+03:30",
+        "UpdatedAt": "2026-12-10T18:27:18.707975555+03:30"
+    },
+    {
+        "ID": 7,
+        "Title": "Learn-PostgreSQL",
+        "Description": "Practice SQL queries and database design",
+        "Status": "BACKLOG",
+        "Priority": "LOW",
+        "CreatedAt": "2026-11-29T18:27:18.707975555+03:30",
+        "UpdatedAt": "2026-11-29T18:27:18.707975555+03:30"
+    },
+    {
+        "ID": 8,
+        "Title": "Dockerize-Application",
+        "Description": "Create Dockerfile and Docker Compose",
+        "Status": "REVIEW",
+        "Priority": "MEDIUM",
+        "CreatedAt": "2026-12-07T18:27:18.707975555+03:30",
+        "UpdatedAt": "2026-12-09T18:27:18.707975555+03:30"
+    },
+    {
+        "ID": 9,
+        "Title": "Deploy-Application",
+        "Description": "Deploy the application on a Linux VPS",
+        "Status": "DONE",
+        "Priority": "HIGH",
+        "CreatedAt": "2026-12-09T18:27:18.707975555+03:30",
+        "UpdatedAt": "2026-12-10T18:27:18.707975555+03:30"
+    },
+    {
+        "ID": 10,
+        "Title": "Learn-Git-Branching2",
+        "Description": "Practice branches, merges and rebasing",
+        "Status": "IN_PROGRESS",
+        "Priority": "LOW",
+        "CreatedAt": "2026-12-10T18:27:18.707975555+03:30",
+        "UpdatedAt": "2026-12-11T18:27:36.285515874+03:30"
+    }
+]
