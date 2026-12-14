@@ -15,7 +15,7 @@ func main() {
 
 	Tasks, err := storage.LoadData()
 	if err != nil {
-		fmt.Println("Warning: can not load data, error:",err.Error())
+		fmt.Println("Warning: can not load data, error:", err.Error())
 	}
 
 	fmt.Println("Seed task completed")
@@ -119,6 +119,8 @@ func main() {
 				fmt.Println(err.Error())
 			}
 
+			fmt.Println("task deleted succsesfully")
+
 		// LIST ALL TASKS
 		case 4:
 			fmt.Println("List All Tasks")
@@ -129,7 +131,6 @@ func main() {
 			}
 
 			for _, t := range *Tasks {
-				fmt.Println("========================")
 				fmt.Printf("ID:          %d\n", t.ID)
 				fmt.Printf("Title:       %s\n", t.Title)
 				fmt.Printf("Description: %s\n", t.Description)
@@ -185,6 +186,8 @@ func main() {
 				fmt.Println(err.Error())
 			}
 
+			fmt.Println("task updated succsessfully")
+
 			//Fiter By Status
 		case 6:
 			var status string
@@ -214,7 +217,6 @@ func main() {
 			fmt.Println("found tasks:", number)
 
 			for _, t := range filteredTasks {
-				fmt.Println("========================")
 				fmt.Printf("ID:          %d\n", t.ID)
 				fmt.Printf("Title:       %s\n", t.Title)
 				fmt.Printf("Description: %s\n", t.Description)
@@ -272,7 +274,6 @@ func main() {
 			fmt.Println("========================")
 			fmt.Println("Search results:")
 			for _, t := range *TitleFiltered {
-				fmt.Println("========================")
 				fmt.Printf("ID:          %d\n", t.ID)
 				fmt.Printf("Title:       %s\n", t.Title)
 				fmt.Printf("Description: %s\n", t.Description)
@@ -307,7 +308,6 @@ func main() {
 			sortedTasks := services.SortTasksByCreatedAt(Tasks, newestFirst)
 
 			for _, t := range sortedTasks {
-				fmt.Println("========================")
 				fmt.Printf("ID:          %d\n", t.ID)
 				fmt.Printf("Title:       %s\n", t.Title)
 				fmt.Printf("Description: %s\n", t.Description)

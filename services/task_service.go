@@ -81,7 +81,6 @@ func DeleteTask(tasks *[]model.Task, id int) error {
 	for i, task := range *tasks {
 		if task.ID == id {
 			*tasks = append((*tasks)[:i], (*tasks)[i+1:]...)
-			fmt.Println("Task deleted successfully")
 			err := storage.SaveTask(*tasks)
 			if err != nil {
 				return err
@@ -145,8 +144,6 @@ func UpdateTask(
 			(*tasks)[i].Priority = priority
 			(*tasks)[i].Status = status
 			(*tasks)[i].UpdatedAt = time.Now()
-
-			fmt.Println("Task updated successfully")
 
 			return *tasks, nil
 		}

@@ -66,10 +66,10 @@
         "ID": 8,
         "Title": "Dockerize-Application",
         "Description": "Create Dockerfile and Docker Compose",
-        "Status": "REVIEW",
+        "Status": "DONE",
         "Priority": "MEDIUM",
         "CreatedAt": "2026-12-07T18:27:18.707975555+03:30",
-        "UpdatedAt": "2026-12-09T18:27:18.707975555+03:30"
+        "UpdatedAt": "2026-12-14T20:05:17.028799694+03:30"
     },
     {
         "ID": 9,
@@ -79,14 +79,5 @@
         "Priority": "HIGH",
         "CreatedAt": "2026-12-09T18:27:18.707975555+03:30",
         "UpdatedAt": "2026-12-10T18:27:18.707975555+03:30"
-    },
-    {
-        "ID": 10,
-        "Title": "Learn-Git-Branching2",
-        "Description": "Practice branches, merges and rebasing",
-        "Status": "IN_PROGRESS",
-        "Priority": "LOW",
-        "CreatedAt": "2026-12-10T18:27:18.707975555+03:30",
-        "UpdatedAt": "2026-12-11T18:27:36.285515874+03:30"
     }
 ]
